@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DailyFire — one sale before dark</title>
+<meta name="description" content="DailyFire: one small money move a day. Tools and playbooks that turn a laptop and M-Pesa into income you can count tonight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Karla:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  :root{
+    --night:#241B2F; --ember:#FF5C38; --gold:#FFC24B; --paper:#FBF6EC; --ink:#1B1426; --muted:#B9A9C6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--night);color:var(--paper);font-family:'Karla',sans-serif;line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  a{text-decoration:none}
+  .btn{display:inline-block;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:800;font-size:1rem;border:none;cursor:pointer}
+  .btn-ember{background:var(--ember);color:var(--ink)}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.35rem;color:var(--paper)}
+  .logo em{color:var(--ember);font-style:normal}
+  .hero{padding:56px 0 40px}
+  .hero h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.02;letter-spacing:-.02em}
+  .hero h1 .fire{color:var(--ember)}
+  .hero p{margin:20px 0 28px;max-width:34rem;font-size:1.08rem;color:var(--muted)}
+  .sparkline{display:flex;gap:6px;align-items:flex-end;height:64px;margin:34px 0 10px}
+  .sparkline span{width:9%;background:var(--gold);border-radius:3px 3px 0 0;opacity:.9;display:block}
+  .sparkline span:nth-child(1){height:22%;background:var(--ember)}
+  .sparkline span:nth-child(2){height:35%}.sparkline span:nth-child(3){height:55%}
+  .sparkline span:nth-child(4){height:48%}.sparkline span:nth-child(5){height:78%}
+  .sparkline span:last-child{background:var(--ember);height:100%}
+  .sparkcap{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.08em}
+  section{padding:44px 0}
+  h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.6rem,5vw,2.4rem);margin:10px 0 26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .card{background:var(--paper);color:var(--ink);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+  .card .tag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;color:var(--ember);text-transform:uppercase}
+  .card h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.35rem}
+  .card p{font-size:.95rem;color:#4d4360}
+  .price{font-family:'Space Mono',monospace;font-weight:700;font-size:1.5rem}
+  .card .btn{margin-top:auto;align-self:flex-start}
+  .ledger{background:var(--ink);border-radius:20px;border:1px dashed var(--gold);padding:28px 24px;max-width:430px}
+  .ledger h2{font-size:1.5rem;margin-top:8px}
+  .receipt{font-family:'Space Mono',monospace;font-size:.82rem;color:var(--paper)}
+  .receipt div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dotted rgba(251,246,236,.25)}
+  .receipt .day{color:var(--gold)}
+  .total{display:flex;justify-content:space-between;margin-top:14px;font-weight:700;font-size:1rem}
+  .total b{color:var(--ember)}
+  .ledger .note{margin-top:14px;font-size:.78rem;color:var(--muted);font-family:'Karla',sans-serif}
+  .rail{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .rail span{border:1px solid var(--muted);border-radius:999px;padding:8px 16px;font-size:.85rem;color:var(--paper);min-height:36px;display:inline-flex;align-items:center}
+  footer{padding:36px 0 44px;color:var(--muted);font-size:.9rem;border-top:1px solid rgba(251,246,236,.12);margin-top:20px}
+  footer .mono{font-family:'Space Mono',monospace;font-size:.75rem;letter-spacing:.06em}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  @media (max-width:520px){.hero{padding-top:40px}.ledger{max-width:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .rise{animation:rise .7s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="rise">
+    <a class="logo" href="#top">Daily<em>Fire</em></a>
+    <span class="eyebrow">Built in Juja · Kenya</span>
+  </header>
+
+  <main id="top">
+    <div class="hero rise">
+      <span class="eyebrow">The daily-earn engine</span>
+      <h1>Light a fire that <span class="fire">pays before dark.</span></h1>
+      <p>DailyFire is one small money move a day — tools and playbooks that turn a laptop and M-Pesa into income you can count tonight, not someday. Buy once, use tonight, get paid.</p>
+      <div class="sparkline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="sparkcap">DAY 01 → 06 · EVERY FIRE STARTS AT ZERO</p>
+      <p style="margin-top:22px"><a class="btn btn-ember" href="#kindling">Start today's fire</a></p>
+    </div>
+
+    <section id="kindling">
+      <span class="eyebrow">Kindling — buy and use tonight</span>
+      <h2>Four tools, one job: today's money</h2>
+      <div class="grid">
+        <div class="card rise">
+          <span class="tag">Kindling 01</span>
+          <h3>AI Prompt-to-PRD Builder</h3>
+          <p>Turn a messy idea into a developer-ready PRD in one pass — spec, scope, launch extras.</p>
+          <span class="price">$7</span>
+          <a class="btn btn-ember" href="https://chege86.gumroad.com">Buy on Gumroad</a>
+        </div>
+        <div class="card rise">
+          <span class="tag">Kindling 02</span>
+          <h3>Treading Point</h3>
+          <p>The playbook for turning attention into first sales — written for founders starting from zero.</p>
+          <span class="price">$9</span>
+          <a class="btn btn-ember" href="https://chege86.gumroad.com">Buy on Gumroad</a>
+        </div>
+        <div class="card rise">
+          <span class="tag">Kindling 03</span>
+          <h3>RiftVega Studio Pack</h3>
+          <p>The full toolkit: pitch kits, entry drafts, and launch checklists in one bundle.</p>
+          <span class="price">$19</span>
+          <a class="btn btn-ember" href="https://chege86.gumroad.com">Buy on Gumroad</a>
+        </div>
+        <div class="card rise">
+          <span class="tag">Kindling 04</span>
+          <h3>SawaTasks</h3>
+          <p>The simple task system that keeps a one-person operation shipping every single day.</p>
+          <span class="price">$7</span>
+          <a class="btn btn-ember" href="https://chege86.gumroad.com">Buy on Gumroad</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="display:grid;gap:28px;align-items:start">
+        <div class="ledger rise">
+          <span class="eyebrow">The ember log</span>
+          <h2>Today's money moves</h2>
+          <div class="receipt">
+            <div><span class="day">DAY 01 · 01 JAN</span><span>engine built</span></div>
+            <div><span class="day">—</span><span>KES 0 · 0 sales</span></div>
+            <div><span class="day">GOAL</span><span>1 sale / day</span></div>
+          </div>
+          <p class="total"><span>Counted nightly</span><b>no inflated numbers</b></p>
+          <p class="note">This log carries real results only. Every fire starts at zero — follow along or buy in.</p>
+        </div>
+        <div>
+          <span class="eyebrow">The affiliate rail</span>
+          <h2>Earn while you build</h2>
+          <p style="color:var(--muted);max-width:30rem">Tools we actually use to run this engine. Sign up through these and the engine earns its own fuel:</p>
+          <div class="rail">
+            <span>Gumroad — sell your first digital product</span>
+            <span>Vercel — free hosting that never sleeps</span>
+            <span>is-a.dev — your free developer domain</span>
+            <span>Namecheap — when you outgrow free</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong style="color:var(--paper)">DailyFire</strong> — an open experiment in earning daily from a phone and a laptop.</p>
+    <p class="mono">WhatsApp +254 794 511 456 · gabmwiha.github.io/dailyfire · Payouts land weekly via Gumroad</p>
+  </footer>
+</div>
+</body>
+</html>
